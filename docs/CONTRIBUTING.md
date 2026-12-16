@@ -63,38 +63,7 @@ Do not add duplicate component-level correctness tests to this starter when the 
 
 ## Local Validation
 
-Before opening/updating a PR in `v1.x`, run:
-
-```bash
-bundle install
-npm ci
-npm run lint:prettier
-npm run lint:style-contract
-bundle exec jekyll build --baseurl /al-folio
-```
-
-The `--baseurl /al-folio` flag matters: the demo site is published as a project page, and building without it produces an unstyled site with broken links.
-
-If your change touches plugin wiring or feature behavior, run the integration tests it affects. All seven are gated by `unit-tests.yml`:
-
-```bash
-bash test/integration_comments.sh
-bash test/integration_plugin_toggles.sh
-bash test/integration_distill.sh
-bash test/integration_bootstrap_compat.sh
-bash test/integration_upgrade_cli.sh
-bash test/integration_css_minify.sh
-bash test/integration_new_plugins.sh
-```
-
-If your change touches visual tests, install Playwright browsers once and run:
-
-```bash
-npx playwright install chromium webkit
-npm run test:visual
-```
-
-The full validated command set lives in [`AGENTS.md`](../AGENTS.md#validated-local-command-set).
+Before opening or updating a PR, run the seminar checks in [`AGENTS.md`](../AGENTS.md#validated-local-command-set): it lists what `seminar.yml` runs in CI and the local-only Docker preview. Build without a `--baseurl` flag; `_config.yml` sets `/WS2026`.
 
 ## AI Agent Guidance
 
