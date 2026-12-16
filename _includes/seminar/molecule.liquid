@@ -1,0 +1,48 @@
+{% comment %}
+  A live 3D molecule (mmCIF or PDB file) as a figure; readers drag it to turn it.
+  The first molecule of a page loads assets/mol_viewer. Parameters: src (required), alt, caption,
+  style, highlight, turn, zoom, spin, ratio, wide or layout (as in figure.liquid), and content:
+  <span class="mol-label" data-at="selection">text</span> labels. See docs/SEMINAR.md.
+{% endcomment %}
+{% unless seminar_mol_viewer_loaded %}
+  {% assign seminar_mol_viewer_loaded = true %}
+  <link rel="stylesheet" href="{{ '/assets/mol_viewer/mol_viewer.css' | relative_url }}">
+  <script src="{{ '/assets/mol_viewer/mol_viewer.js' | relative_url }}" defer></script>
+{% endunless %}
+{% assign figure_layout = '' %}
+{% if include.layout == 'l-page-outset' %}
+  {% assign figure_layout = 'l-page-outset' %}
+{% elsif include.wide or include.layout == 'l-page' %}
+  {% assign figure_layout = 'l-page' %}
+{% endif %}
+<figure class="seminar-figure {{ figure_layout }}">
+  <div
+    class="mol-viewer"
+    role="img"
+    aria-label="{{ include.alt | escape }}"
+    data-src="{{ include.src | relative_url }}"
+    {% if include.style %}
+      data-style="{{ include.style }}"
+    {% endif %}
+    {% if include.highlight %}
+      data-highlight="{{ include.highlight }}"
+    {% endif %}
+    {% if include.turn %}
+      data-turn="{{ include.turn }}"
+    {% endif %}
+    {% if include.zoom %}
+      data-zoom="{{ include.zoom }}"
+    {% endif %}
+    {% if include.spin %}
+      data-spin="{{ include.spin }}"
+    {% endif %}
+    {% if include.ratio %}
+      style="aspect-ratio: {{ include.ratio }}"
+    {% endif %}
+  >
+    {{ include.content }}
+  </div>
+  {% if include.caption %}
+    <figcaption>{{ include.caption | markdownify }}</figcaption>
+  {% endif %}
+</figure>

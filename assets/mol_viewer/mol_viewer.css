@@ -1,0 +1,36 @@
+/* mol_viewer: the box of a view, and its colors. The --global-* variables are al-folio's; the
+   values after them are for pages without al-folio. Override any --mol-* on a page or a view. */
+.mol-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 1rem 0;
+  --mol-bg: var(--global-bg-color, #ffffff);
+  --mol-highlight: var(--global-highlight-color, #b71c1c);
+  --mol-label: var(--global-theme-color, #b509ac);
+  --mol-helix: var(--global-theme-color, #b509ac);
+  --mol-strand: #d08a1c;
+  --mol-coil: #9e9e9e;
+  --mol-nucleic: #e08a1e;
+  --mol-ligand: #3aa655;
+  --mol-carbon: #9e9e9e;
+  --mol-nitrogen: #3b6fd8;
+  --mol-oxygen: #d63c3c;
+  --mol-sulfur: #e0b020;
+  --mol-phosphorus: #e08a1e;
+  --mol-other: #8e5bd6;
+}
+html[data-theme="dark"] .mol-viewer {
+  --mol-coil: #c4c4c4;
+  --mol-carbon: #c4c4c4;
+}
+.mol-viewer > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mol-viewer.mol-live > canvas { cursor: grab; touch-action: none; }
+.mol-viewer.mol-dragging > canvas { cursor: grabbing; }
+/* Labels are drawn on the canvas; their type comes from here. */
+.mol-viewer > .mol-label { display: none; font-size: 0.85rem; font-weight: 600; }
+.mol-viewer.mol-error::after {
+  content: attr(data-error);
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem;
+  font-size: 0.85rem; text-align: center; opacity: 0.7;
+}
