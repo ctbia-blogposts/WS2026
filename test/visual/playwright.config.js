@@ -17,8 +17,6 @@ module.exports = {
   testDir: __dirname,
   testMatch: ["seminar.spec.js", "tikz.spec.js"],
   timeout: 120000,
-  // One browser at a time on CI: with two, TikZJax in WebKit did not compile the DDPM diagrams within 90 s.
-  workers: process.env.CI ? 1 : undefined,
   expect: {
     timeout: 10000,
     toHaveScreenshot: {
