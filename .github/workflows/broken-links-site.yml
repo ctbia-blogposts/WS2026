@@ -29,9 +29,11 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Place the site under WS2026/, as it is served
+        run: mkdir lychee-root && mv _site lychee-root/WS2026
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.0.2
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
-          # only check local links
-          args: --offline --root-dir _site --remap '^/WS2026/(.*) /$1' --verbose --no-progress '_site/**/*.html'
+          # only check local links; folder links mean their index.html
+          args: --offline --root-dir ${{ github.workspace }}/lychee-root --index-files index.html --verbose --no-progress 'lychee-root/WS2026/**/*.html'
