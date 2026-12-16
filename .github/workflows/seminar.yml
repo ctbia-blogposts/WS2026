@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 jobs:
   publication:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.58 cannot install browsers on ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
