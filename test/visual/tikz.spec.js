@@ -142,8 +142,9 @@ for (const theme of ["light", "dark"]) {
       }));
       expect(Math.abs(dimensions.diagram - dimensions.available)).toBeLessThanOrEqual(1);
     }
+    // A diagram that compiled: on CI in WebKit that need not be the first one.
     await page
-      .locator(".seminar-tikz")
+      .locator(".seminar-tikz:has(svg path)")
       .first()
       .screenshot({ path: `output/playwright/ddpm-tikz-${testInfo.project.name}-${theme}.png` });
     await page.goto("/WS2026/", { waitUntil: "domcontentloaded" });
