@@ -81,6 +81,16 @@ The optional `neutral_background=true` adds a very subtle neutral surface behind
 
 For TikZ diagrams, set `tikzjax: true` and put only `\begin{tikzpicture}…\end{tikzpicture}` inside `<script type="text/tikz">`. TikZJax supplies the document wrapper; do not add `\begin{document}` or `\end{document}`.
 
+For protein and molecular structures, `seminar/molecule.liquid` shows an mmCIF or PDB file from `assets/img/<article>/` as a live 3D figure: readers drag it to turn it, and it spins slowly otherwise (not with reduced motion). It takes `src`, `alt`, `caption`, `wide`/`layout` as the figure include, and:
+
+- `style`: `cartoon` (default), `trace`, `ball-and-stick`, `spacefill`; each may name a selection after a colon, several by commas: `cartoon,spacefill:ligand`.
+- Selections: `all`, `polymer`, `protein`, `nucleic`, `ligand`, `water`, a chain `A`, residues `A:20-30` (author numbering); several separated by spaces.
+- `highlight`: a selection shown in the highlight color, the rest faded.
+- `turn="y,x"`: the starting view in degrees; `zoom` (1 fits the molecule); `spin` in radians per second, `0` to stop it; `ratio`, the box's aspect ratio (default `4 / 3`).
+- `content`: labels with leaders, captured as `<span class="mol-label" data-at="A:48">Lys 48</span>`; `data-color="--mol-ligand"` changes a label's color.
+
+Colors come from the site accent and follow the light and dark themes; the viewer (`assets/mol_viewer/`, no dependencies) loads only on pages with a molecule. The Writing Guidelines page shows a live example.
+
 Callout kinds are `idea`, `why`, `background`, `critical`, and `takeaway`. Caption text supports Markdown; add a `d-cite` within the caption when referencing a paper. All internal assets and links in components use `relative_url`.
 
 ## Maintain the design

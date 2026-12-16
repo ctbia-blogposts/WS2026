@@ -38,6 +38,18 @@ A useful structure is Motivation → Background → Core Idea → How It Works �
 
 Interactive plots, code, and animation are welcome but optional. Visual complexity cannot compensate for weak explanation. All articles use the shared Distill layout. Put your effort into the explanation and figures rather than writing CSS.
 
+For a paper about protein or molecular structure, the shared molecule include shows a structure file (mmCIF or PDB, for example from the [RCSB PDB](https://www.rcsb.org/)) that readers can turn by dragging. Put the file in `assets/img/<article>/`, and use the caption to say what the reader should notice:
+
+{% capture molecule_labels %}<span class="mol-label" data-at="A:48">Lys 48</span>{% endcapture %}
+{% include seminar/molecule.liquid src="/assets/img/authoring-example/1ubq.cif" alt="Ubiquitin as a cartoon of its helix and strands, with lysine 48 shown as balls and sticks" style="cartoon,ball-and-stick:A:48" turn="20,-12" content=molecule_labels caption="Ubiquitin (PDB 1UBQ). Helices in the accent color, strands in amber, loops in gray; lysine 48, where ubiquitin chains link, as balls and sticks." %}
+
+```liquid
+{% raw %}{% capture labels %}<span class="mol-label" data-at="A:48">Lys 48</span>{% endcapture %}
+{% include seminar/molecule.liquid src="/assets/img/your-article/1ubq.cif" alt="Describe the structure" style="cartoon,ball-and-stick:A:48" content=labels caption="What to notice, with the PDB entry." %}{% endraw %}
+```
+
+`docs/SEMINAR.md` lists the styles, selections, and other options.
+
 ## Your three-file workflow
 
 1. Copy `docs/examples/seminar-post.md` from the repository into a dated Markdown file under `_posts/`. Fill in its metadata and write the article.

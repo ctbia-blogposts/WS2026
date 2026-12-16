@@ -73,6 +73,12 @@ For your own image, use the same component with `src` and `alt`:
 {% raw %}{% include seminar/figure.liquid src="/assets/img/your-article/mechanism.webp" alt="Describe the mechanism" layout="l-page-outset" caption="Explain the adaptation and cite its source." %}{% endraw %}
 ```
 
+For a protein or molecular structure, a live 3D figure that readers can turn (options in `docs/SEMINAR.md`):
+
+```liquid
+{% raw %}{% include seminar/molecule.liquid src="/assets/img/your-article/1ubq.cif" alt="Describe the structure" style="cartoon,ball-and-stick:A:48" caption="What to notice, with the PDB entry." %}{% endraw %}
+```
+
 Mermaid is optional and uses the existing chart plugin:
 
 ```mermaid
