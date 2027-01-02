@@ -1,0 +1,160 @@
+@inproceedings{lipman_flow_2023,
+	title = {Flow Matching for Generative Modeling},
+	url = {http://arxiv.org/abs/2210.02747},
+	doi = {10.48550/arXiv.2210.02747},
+	abstract = {We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers.},
+	urldate = {2026-11-03},
+	booktitle = {International {Conference} on {Learning} {Representations}},
+	publisher = {arXiv},
+	author = {Lipman, Yaron and Chen, Ricky T. Q. and Ben-Hamu, Heli and Nickel, Maximilian and Le, Matt},
+	year = {2023},
+	note = {arXiv:2210.02747 [cs.LG]},
+	keywords = {Computer Science - Machine Learning, Computer Science - Artificial Intelligence, Statistics - Machine Learning},
+	file = {Preprint PDF:C\:\\Users\\alexs\\Zotero\\storage\\5HZ6Z2TV\\Lipman et al. - 2023 - Flow Matching for Generative Modeling.pdf:application/pdf;Snapshot:C\:\\Users\\alexs\\Zotero\\storage\\WIUE82TV\\2210.html:text/html},
+}
+
+@article{lin_evolutionary-scale_2023,
+	title = {Evolutionary-scale prediction of atomic-level protein structure with a language model},
+	volume = {379},
+	issn = {0036-8075, 1095-9203},
+	url = {https://www.science.org/doi/10.1126/science.ade2574},
+	doi = {10.1126/science.ade2574},
+	abstract = {Recent advances in machine learning have leveraged evolutionary information in multiple sequence alignments to predict protein structure. We demonstrate direct inference of full atomic-level protein structure from primary sequence using a large language model. As language models of protein sequences are scaled up to 15 billion parameters, an atomic-resolution picture of protein structure emerges in the learned representations. This results in an order-of-magnitude acceleration of high-resolution structure prediction, which enables large-scale structural characterization of metagenomic proteins. We apply this capability to construct the ESM Metagenomic Atlas by predicting structures for {\textgreater}617 million metagenomic protein sequences, including {\textgreater}225 million that are predicted with high confidence, which gives a view into the vast breadth and diversity of natural proteins.
+          , 
+            Speedy structures from single sequences
+            
+              Machine learning methods for protein structure prediction have taken advantage of the evolutionary information present in multiple sequence alignments to derive accurate structural information, but predicting structure accurately from a single sequence is much more difficult. Lin
+              et al
+              . trained transformer protein language models with up to 15 billion parameters on experimental and high-quality predicted structures and found that information about atomic-level structure emerged in the model as it was scaled up. They created ESMFold, a sequence-to-structure predictor that is nearly as accurate as alignment-based methods and considerably faster. The increased speed permitted the generation of a database, the ESM Metagenomic Atlas, containing more than 600 million metagenomic proteins. —MAF
+            
+          , 
+            A protein language model enables structure prediction and analysis of more than 600 million metagenomic proteins.},
+	language = {en},
+	number = {6637},
+	urldate = {2026-11-03},
+	journal = {Science},
+	author = {Lin, Zeming and Akin, Halil and Rao, Roshan and Hie, Brian and Zhu, Zhongkai and Lu, Wenting and Smetanin, Nikita and Verkuil, Robert and Kabeli, Ori and Shmueli, Yaniv and Dos Santos Costa, Allan and Fazel-Zarandi, Maryam and Sercu, Tom and Candido, Salvatore and Rives, Alexander},
+	month = mar,
+	year = {2023},
+	pages = {1123--1130},
+	file = {Akzeptierte Version:C\:\\Users\\alexs\\Zotero\\storage\\2J9S9S2Q\\Lin et al. - 2023 - Evolutionary-scale prediction of atomic-level protein structure with a language model.pdf:application/pdf},
+}
+
+@inproceedings{wang_simplefold_2026,
+	title = {Simplefold: Folding proteins is simpler than you think},
+	volume = {2026},
+	booktitle = {International Conference on Learning Representations},
+	author = {Wang, Yuyang and Lu, Jiarui and Jaitly, Navdeep and Susskind, Joshua and Bautista, Miguel Angel},
+	year = {2026},
+	pages = {32027--32054},
+}
+
+@article{dill_protein-folding_2012,
+	title = {The Protein-Folding Problem, 50 Years On},
+	volume = {338},
+	issn = {0036-8075, 1095-9203},
+	url = {https://www.science.org/doi/10.1126/science.1219021},
+	doi = {10.1126/science.1219021},
+	abstract = {Protein Folding: Past and Future
+            
+              Fifty years ago the Nobel Prize in chemistry was awarded to Max Perutz and John Kendrew for determining the structure of globular proteins. Since first viewing their structure of myoglobin, scientists have sought to understand protein folding.
+              Dill and MacCallum
+              (p.
+              1042
+              ) review the progress that has been made on three central questions: What is the code that relates sequence to structure? How do proteins fold so fast? Can protein structure be computationally predicted? While we have come some way toward answering these questions, new questions have been gene rated. It is no longer useful to talk about “solving the protein-folding problem”—protein folding has grown into a field of research where the next 50 years promise to be as exciting as the last.
+            
+          , 
+            The protein-folding problem was first posed about one half-century ago. The term refers to three broad questions: (i) What is the physical code by which an amino acid sequence dictates a protein’s native structure? (ii) How can proteins fold so fast? (iii) Can we devise a computer algorithm to predict protein structures from their sequences? We review progress on these problems. In a few cases, computer simulations of the physical forces in chemically detailed models have now achieved the accurate folding of small proteins. We have learned that proteins fold rapidly because random thermal motions cause conformational changes leading energetically downhill toward the native structure, a principle that is captured in funnel-shaped energy landscapes. And thanks in part to the large Protein Data Bank of known structures, predicting protein structures is now far more successful than was thought possible in the early days. What began as three questions of basic science one half-century ago has now grown into the full-fledged research field of protein physical science.},
+	language = {en},
+	number = {6110},
+	urldate = {2026-11-08},
+	journal = {Science},
+	author = {Dill, Ken A. and MacCallum, Justin L.},
+	month = nov,
+	year = {2012},
+	pages = {1042--1046},
+}
+
+@article{jumper_highly_2021,
+	title = {Highly accurate protein structure prediction with AlphaFold},
+	volume = {596},
+	issn = {0028-0836, 1476-4687},
+	url = {https://www.nature.com/articles/s41586-021-03819-2},
+	doi = {10.1038/s41586-021-03819-2},
+	abstract = {Abstract
+            
+              Proteins are essential to life, and understanding their structure can facilitate a mechanistic understanding of their function. Through an enormous experimental effort
+              1–4
+              , the structures of around 100,000 unique proteins have been determined
+              5
+              , but this represents a small fraction of the billions of known protein sequences
+              6,7
+              . Structural coverage is bottlenecked by the months to years of painstaking effort required to determine a single protein structure. Accurate computational approaches are needed to address this gap and to enable large-scale structural bioinformatics. Predicting the three-dimensional structure that a protein will adopt based solely on its amino acid sequence—the structure prediction component of the ‘protein folding problem’
+              8
+              —has been an important open research problem for more than 50 years
+              9
+              . Despite recent progress
+              10–14
+              , existing methods fall far short of atomic accuracy, especially when no homologous structure is available. Here we provide the first computational method that can regularly predict protein structures with atomic accuracy even in cases in which no similar structure is known. We validated an entirely redesigned version of our neural network-based model, AlphaFold, in the challenging 14th Critical Assessment of protein Structure Prediction (CASP14)
+              15
+              , demonstrating accuracy competitive with experimental structures in a majority of cases and greatly outperforming other methods. Underpinning the latest version of AlphaFold is a novel machine learning approach that incorporates physical and biological knowledge about protein structure, leveraging multi-sequence alignments, into the design of the deep learning algorithm.},
+	language = {en},
+	number = {7873},
+	urldate = {2026-11-08},
+	journal = {Nature},
+	author = {Jumper, John and Evans, Richard and Pritzel, Alexander and Green, Tim and Figurnov, Michael and Ronneberger, Olaf and Tunyasuvunakool, Kathryn and Bates, Russ and Žídek, Augustin and Potapenko, Anna and Bridgland, Alex and Meyer, Clemens and Kohl, Simon A. A. and Ballard, Andrew J. and Cowie, Andrew and Romera-Paredes, Bernardino and Nikolov, Stanislav and Jain, Rishub and Adler, Jonas and Back, Trevor and Petersen, Stig and Reiman, David and Clancy, Ellen and Zielinski, Michal and Steinegger, Martin and Pacholska, Michalina and Berghammer, Tamas and Bodenstein, Sebastian and Silver, David and Vinyals, Oriol and Senior, Andrew W. and Kavukcuoglu, Koray and Kohli, Pushmeet and Hassabis, Demis},
+	month = aug,
+	year = {2021},
+	pages = {583--589},
+	file = {Volltext:C\:\\Users\\alexs\\Zotero\\storage\\FKJMKH2W\\Jumper et al. - 2021 - Highly accurate protein structure prediction with AlphaFold.pdf:application/pdf},
+}
+
+@misc{sutton_bitter_2019,
+	title = {The Bitter Lesson},
+	url = {http://www.incompleteideas.net/IncIdeas/BitterLesson.html},
+	language = {en},
+	urldate = {2026-12-23},
+	journal = {Incomplete Ideas},
+	author = {Sutton, Richard S.},
+	month = mar,
+	day = {13},
+	year = {2019},
+}
+
+@article{Cowan-Jacob:ba5102,
+author = "Cowan-Jacob, Sandra W. and Fendrich, Gabriele and Floersheimer, Andreas and Furet, Pascal and Liebetanz, Janis and Rummel, Gabriele and Rheinberger, Paul and Centeleghe, Mario and Fabbro, Doriano and Manley, Paul W.",
+title = "{Structural biology contributions to the discovery of drugs to treat chronic myelogenous leukaemia}",
+journal = "Acta Crystallographica Section D",
+year = "2007",
+volume = "63",
+number = "1",
+pages = "80--93",
+month = "Jan",
+doi = {10.1107/S0907444906047287},
+url = {https://doi.org/10.1107/S0907444906047287}
+}
+
+@misc{mathieu2024flow,
+  title   = "An Introduction to Flow Matching",
+  author  = "Fjelde, Tor and Mathieu, Emile and Dutordoir, Vincent",
+  journal = "https://mlg.eng.cam.ac.uk/blog/",
+  year    = "2024",
+  month   = "January",
+  url     = "https://mlg.eng.cam.ac.uk/blog/2024/01/20/flow-matching.html"
+}
+
+@InProceedings{pmlr-v235-jing24a,
+  title = 	 {AlphaFold Meets Flow Matching for Generating Protein Ensembles},
+  author =       {Jing, Bowen and Berger, Bonnie and Jaakkola, Tommi},
+  booktitle = 	 {Proceedings of the 41st International Conference on Machine Learning},
+  pages = 	 {22277--22303},
+  year = 	 {2024},
+  editor = 	 {Salakhutdinov, Ruslan and Kolter, Zico and Heller, Katherine and Weller, Adrian and Oliver, Nuria and Scarlett, Jonathan and Berkenkamp, Felix},
+  volume = 	 {235},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {21--27 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v235/main/assets/jing24a/jing24a.pdf},
+  url = 	 {https://proceedings.mlr.press/v235/jing24a.html},
+  abstract = 	 {The biological functions of proteins often depend on dynamic structural ensembles. In this work, we develop a flow-based generative modeling approach for learning and sampling the conformational landscapes of proteins. We repurpose highly accurate single-state predictors such as AlphaFold and ESMFold and fine-tune them under a custom flow matching framework to obtain sequence-conditioned generative models of protein structure called AlphaFlow and ESMFlow. When trained and evaluated on the PDB, our method provides a superior combination of precision and diversity compared to AlphaFold with MSA subsampling. When further trained on ensembles from all-atom MD, our method accurately captures conformational flexibility, positional distributions, and higher-order ensemble observables for unseen proteins. Moreover, our method can diversify a static PDB structure with faster wall-clock convergence to certain equilibrium properties than replicate MD trajectories, demonstrating its potential as a proxy for expensive physics-based simulations. Code is available at https://github.com/bjing2016/alphaflow.}
+}
