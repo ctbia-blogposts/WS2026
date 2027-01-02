@@ -5,7 +5,7 @@ order: 10
 title: "SimpleFold: The bitter lesson all over again?"
 research_category: Protein Folding
 hook: Why a plain transformer can fold proteins—and why it still learns from AlphaFold
-description: A concise template for a scientific seminar article.
+description: SimpleFold approaches protein folding as a generative problem using Flow Matching. It uses only regular transformer blocks but still learns from the specialized components other models use through its training data. 
 student_author: Alexander Sideridis Mahns
 supervisor: Gabriel Macias de Oliveira
 affiliation: Heinrich Heine University Düsseldorf
@@ -117,8 +117,8 @@ At the beginning, both targets are still possible, so the predicted velocity is 
 <aside class="seminar-sidenote" aria-label="Symmetry edge case">
 <p><strong>What if we do land right at $(4, 0.5)$ even with small steps?</strong> With a symmetric Gaussian distribution, only the starting point $x_0 = 0$ would end up at $8$. But the distribution is continuous, so sampling $x_0 = 0$ has probability zero.</p>
 </aside>
-#### Try different amounts of steps
-Consider this 2D data set in the shape of two moons. By changing the amount of steps you can see how much the result changes. 
+#### Try different number of steps
+Consider this 2D data set in the shape of two moons. By changing the number of steps you can see how much the result changes. 
 <figure class="seminar-figure" id="fm-flow2d">
 <style>
 #fm-flow2d svg { display: block; width: 100%; height: auto; cursor: crosshair; color: var(--global-text-color, #222); border: 1px solid var(--global-divider-color, #ccc); border-radius: 6px; }
@@ -157,7 +157,7 @@ It's also worth noticing that the change from 20 to 100 steps is only marginal, 
 ### AlphaFold2 and its components
 AlphaFold2<d-cite key="jumper_highly_2021"></d-cite> achieves remarkable performance in protein folding, so let's take a peek at some of its key components to get a better understanding of how human domain knowledge is built into the model. 
 
-**Multiple sequence alignment (MSA):** The same protein exists often just slightly modified in many different organisms. In order to analyze these small differences, Alphafold2 searches for such related sequences in huge databases and stacks them vertically above each other. This makes it easier to evaluate if two or more amino acids tend change together which indicates that they are located close or even next to each other in the 3D structure.
+**Multiple sequence alignment (MSA):** The same protein exists often just slightly modified in many different organisms. In order to analyze these small differences, AlphaFold2 searches for such related sequences in huge databases and stacks them vertically above each other. This makes it easier to evaluate if two or more amino acids tend to change together which indicates that they are located close or even next to each other in the 3D structure.
 
 **Pair representation:** AlphaFold2 saves a vector with information (the information from MSA included) for every pair of amino acids in the current protein. This means that for a protein with 200 amino acids it has to save $200^2 = 40{,}000$ vectors which have a higher dimension themselves. 
 
@@ -168,7 +168,7 @@ All three components contain domain knowledge about evolution and geometry. Alth
 Searching through huge protein databases for an MSA is really time-consuming. Of course, that raises the question of whether there is a shortcut.
 
 ### ESM2 and protein Language models
-ESM2<d-cite key="lin_evolutionary-scale_2023"></d-cite> proposes such a shortcut. It is a transformer-based Language Model(LM) but instead of words its tokens are amino acids, but there is another important difference. In the GPT-like models each token only sees the previous tokens, but in ESM2 every token see's all other tokens so it gets information via attention of all other tokens. This makes sense for proteins because two amino acids might be far apart in the in chain but close or even next to each other in the 3D.
+ESM2<d-cite key="lin_evolutionary-scale_2023"></d-cite> proposes such a shortcut. It is a transformer-based Language Model(LM) but instead of words its tokens are amino acids, but there is another important difference. In the GPT-like models each token only sees the previous tokens, but in ESM2 every token sees all other tokens so it gets information via attention of all other tokens. This makes sense for proteins because two amino acids might be far apart in the chain but close or even next to each other in 3D.
 
 ESM2 is trained with a simple task: in an amino acid chain some amino acids get hidden and it has to guess them. To get better at guessing it has to learn similar information to what MSA provides. For each amino acid, it returns a vector of numbers (also called embedding) in which this knowledge is encoded. 
 
@@ -180,7 +180,7 @@ The training of ESM2 is expensive but it happens only once and after that a fast
 SimpleFold<d-cite key="wang_simplefold_2026"></d-cite> treats protein folding as a generative problem similar to Text-to-Image models. The authors argue that this generative approach fits protein folding better than the deterministic approach of models like AlphaFold2 because proteins are flexible: the same sequence can have different 3D structures. 
 
 Just like in Text-to-Image models there is a prompt and an output.
-{% include seminar/callout.liquid kind="idea" content="The amino acid sequence is the prompt and the 3D structure is the image. $x_1$ contains all the 3d coordinates of all atoms<d-footnote>Excluding hydrogen</d-footnote> of the protein" %}
+{% include seminar/callout.liquid kind="idea" content="The amino acid sequence is the prompt and the 3D structure is the image. $x_1$ contains all the 3D coordinates of all atoms<d-footnote>Excluding hydrogen</d-footnote> of the protein" %}
 
 Remember the Flow Matching model formula? For SimpleFold it almost stays the same:
 
@@ -269,11 +269,15 @@ We already know that SimpleFold uses standard transformer modules and that it us
 
 ### Training 
 
-**Training Data:** The training of SimpleFold consists of two stages. In pre-training the model is trained with a dataset as big as possible containing experimentally determined structures(PDB) as well as predictions by AlphaFold2 and ESMFold. The PDB data is the most accurate but it only contains 160,000 structures. The smaller models are then trained on 2M structures, while the largest 3B model is trained on 8.7M. During finetuning the quality of the training data is increased by only including PDB and a subset of high quality predictions by AlphaFold2. This makes dataset much smaller.
+#### Training Data
+
+The training of SimpleFold consists of two stages. In pre-training the model is trained with a dataset as big as possible containing experimentally determined structures(PDB) as well as predictions by AlphaFold2 and ESMFold. The PDB data is the most accurate but it only contains 160,000 structures. The smaller models are then trained on 2M structures, while the largest 3B model is trained on 8.7M. During finetuning the quality of the training data is increased by only including PDB and a subset of high quality predictions by AlphaFold2. This makes dataset much smaller.
 
 All structures are also randomly rotated during both training stages. This way the model learns that a rotated protein is still the same protein, in many other models this knowledge needed to be built into the architecture.
 
-**The two losses:** The first one is the Flow Matching loss we already know, now with the sequence $s$ as additional input and divided by the number of atoms $N_a$: 
+#### The two losses
+
+The first one is the Flow Matching loss we already know, now with the sequence $s$ as additional input and divided by the number of atoms $N_a$: 
 
 $$
 \ell_{\text{FM}} = \mathbb{E}_{x_0, x_1, s, t}\left[\frac{1}{N_a}\,\lVert v_\theta(x_t, s, t) - (x_1 - x_0) \rVert^2\right]
@@ -327,9 +331,9 @@ $v_\theta(x_t,s,t)dt$ is the part you already know: the step our model predicted
 
 $s_\theta(x_t,s,t)dt$ is a correction. The score $s_\theta$ (which has nothing to do with the sequence s) is computed from an estimate of the starting noise $x_0$ and points away from it, so adding it pulls our step $v_\theta$ further away from the noise. 
 
-$W_t$ adds noise to our step so the model doesn't get to confident to early. $\tau$ is a weighting term for this noise. A small $\tau$ leads to more accuracy but less variety in the predicted structures, while a big one leads to more variety but less accuracy.
+$W_t$ adds noise to our step so the model doesn't get too confident too early. $\tau$ is a weighting term for this noise. A small $\tau$ leads to more accuracy but less variety in the predicted structures, while a big one leads to more variety but less accuracy.
 
-$w(t)$ is another weighting term which as $t$ approaches 1 makes the added noise go to zero and reduces the impact of $s_\theta$. The reason behind this construction is to keep many structures reachable early, while correcting errors without disturbing the model later on when its predicting the fine details of the structure.
+$w(t)$ is another weighting term which as $t$ approaches 1 makes the added noise go to zero and reduces the impact of $s_\theta$. The reason behind this construction is to keep many structures reachable early, while correcting errors without disturbing the model later on when it's predicting the fine details of the structure.
 
 
 The computed $dx_t$ is then added to our current $x_t$. This is repeated many times in the paper the default are 500 steps. 
@@ -363,51 +367,51 @@ $$
 
 The authors tested SimpleFold performance on the two major protein folding benchmarks CAMEO22(easier) and CASP14(more difficult). We look at the average TM-score<d-footnote>A well established metric for protein folding performance</d-footnote> in which higher score means better performance.
 
-**Performance:** 
+#### Performance
 
-| Model          | CAMEO22  | CASP14   |
-|----------------| -------- | -------- |
-| AlphaFold2     | $0.863$  | $0.845$  |
-| SimpleFold-3B  | $0.837$  | $0.720$  |
-| SimpleFold-1.6B| $0.835$  | $0.712$  |
-| ESMFold        | $0.853$  | $0.701$  |
+| Model          | CAMEO22| CASP14 |
+|----------------| ------ | ------ |
+| AlphaFold2     | 0.863  | 0.845  |
+| SimpleFold-3B  | 0.837  | 0.720  |
+| SimpleFold-1.6B| 0.835  | 0.712  |
+| ESMFold        | 0.853  | 0.701  |
 
 SimpleFold achieves a performance comparable with ESMFold even surpassing it on the more difficult CASP14 benchmark, while still falling behind AlphaFold2's performance in both. You might remember from before that both SimpleFold and ESMFold don't use MSA, which might be the reason behind the performance gap. But ESMFold still uses pair representation and triangle updates. This suggests that SimpleFold is able to learn the information provided by them from data.
 
 The conclusion regarding MSA gets further supported by the folding performance of AlphaFold2 and SimpleFold on proteins with only a few or even no related proteins(i.e orphan and de novo proteins). MSA can hardly help here, which might be the reason that SimpleFold outperforms AlphaFold2 on de novo proteins and has similar performance on orphan proteins.
 
-**More than one structure?**
+#### More than one structure?
 
-One of SimpleFolds advantages is that it isn't a deterministic model, which helps it in certain areas of protein folding. 
+One of SimpleFold's advantages is that it isn't a deterministic model, which helps it in certain areas of protein folding. 
 
 In MD-ensemble generation, i.e. generating the range of structures a protein moves through, it outperforms it's non finetuned peers (including AlphaFold2) on most metrics. Ironically if you fine tune SimpleFold for this task and then compare it with other finetuned models it gets outperformed by AlphaFlow-MD<d-cite key="pmlr-v235-jing24a"></d-cite> (again a model with MSA) on most metrics. This might again be a sign that the information derived from MSA can yet not be substituted by ESM2.
 
 If you look at multi-state structure generation, i.e. the generation of a few clearly distinguishable 3D structures of the same protein, you see that SimpleFold outperforms its peers in one benchmark, while in the other one the results aren't that clear.
 
-**Scaling**
+#### Scaling
 
 SimpleFold shows good scaling capabilities. Increasing the model size from 100M to 3B improves model performance in both benchmarks($0.803 \rightarrow 0.837$ in CAMEO22 and $0.611 \rightarrow 0.720$ in CASP14). Up to 1.6B parameters all models were trained on the same data, so most of this improvement comes from model size.
 
-**Inference runtime**
+#### Inference runtime
 
 The time is measured in seconds and taken from table 7 of the paper. 64,128,... are the number of amino acids in the chain.
 
-| Model                   | 64       | 128      | 256      | 512      | 1024      |
-|-------------------------| -------- | -------- | -------- | -------- | --------- |
-| AlphaFold2              | $3.0$    | $3.7$    | $8.0$    | $25.5$   | $111.5$   |
-| SimpleFold-3B 200 steps | $14.0$   | $14.0$   | $15.6$   | $27.8$   | $44.6$    |
-| SimpleFold-3B 500 steps | $35.4$   | $35.4$   | $37.2$   | $72.2$   | $111.4$   |
+| Model                   | 64     | 128    | 256    | 512    | 1024    |
+|-------------------------| ------ | ------ | ------ | ------ | ------- |
+| AlphaFold2              | 3.     | 3.7    | 8.0    | 25.5   | 111.5   |
+| SimpleFold-3B 200 steps | 14.0   | 14.0   | 15.6   | 27.8   | 44.6    |
+| SimpleFold-3B 500 steps | 35.4   | 35.4   | 37.2   | 72.2   | 111.4   |
 
 With 500 steps SimpleFold is almost always slower than AlphaFold2, except for a sequence length of 1024 amino acids, though with 200 steps it is 2.5 times faster there.
 
-For the 700M parameter model the model performance was barely changed by reducing the step amount to 200, but we don't have data on this for the 3B model
+For the 700M parameter model the model performance was barely changed by reducing the step number to 200, but we don't have data on this for the 3B model
 
-The paper doesn't mention if the MSA search is included in AlphaFold2's time, with 3 seconds it's unlikely so AlphaFolds2's real times might be higher.
+The paper doesn't mention if the MSA search is included in AlphaFold2's time, with 3 seconds it's unlikely so AlphaFold2's real times might be higher.
 
 ## Limitations
 
 
-**How knowledge still finds its way into SimpleFold**
+#### How knowledge still finds its way into SimpleFold
 
 The training data for the biggest SimpleFold model consists mostly of predictions by AlphaFold2 and ESMFold. That means the domain knowledge which SimpleFold removed from its architecture is still in the training data. The authors addressed this by training a 700M parameter model only on PDB data<d-footnote>Experimentally determined structures, see training chapter</d-footnote> and then used it to generate new data to train a new model. After the second iteration of generating data and training a new model with it, it comes closer to the original performance of the 700M parameter model. 
 
@@ -415,7 +419,7 @@ Unfortunately the authors didn't repeat this for the bigger model so we don't kn
 
 Furthermore ESM2 also provides knowledge that it learned during its own training so SimpleFold doesn't learn all of the domain knowledge by itself.
 
-**Failure Cases**
+#### Failure Cases
 
 Even when SimpleFold fails it mostly gets the smaller parts of the protein right, e.g. the spirals you can see in Figure 5, but not how they are positioned relative to each other.
 
@@ -428,7 +432,7 @@ Even when SimpleFold fails it mostly gets the smaller parts of the protein right
 
 The authors suspect that the reason for the similar mistakes by SimpleFold and ESMFold lies in their use of ESM2. This would mean that SimpleFold not only inherits knowledge from ESM2 but also its weaknesses.
 
-**Bitter lesson?**
+#### Bitter lesson?
 
 What speaks in favor of it?
 
